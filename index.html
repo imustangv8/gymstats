@@ -609,11 +609,9 @@ const A={
  delItem:i=>ask('Supprimer cet exercice de la séance ?',()=>{D.draft.items.splice(i,1);save();render()}),
  addSet:i=>{
   const sets=D.draft.items[i].sets;
-  const it=D.draft.items[i],last=sets[sets.length-1]||{w:'',r:''};
-  sets.push({w:it.t==='k'||it.t==='t'?'':last.w,r:''});
+  const last=sets[sets.length-1]||{w:'',r:''};
+  sets.push({w:last.w,r:last.r});
   save();render();
-  const nf=$(`input[data-f="r"][data-i="${i}"][data-j="${sets.length-1}"]`);
-  if(nf)nf.focus();
  },
  delSet:(i,j)=>{D.draft.items[i].sets.splice(j,1);save();render()},
  restOpen:()=>{rest={t0:Date.now(),acc:0,run:true};paintRest()},
